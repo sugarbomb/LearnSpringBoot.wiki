@@ -1,7 +1,7 @@
 Welcome to the LearnSpringBoot wiki!
 # LearnSpringBoot
 ## SpringBoot  
-> - 1 简介  
+ ### 简介  
 > 是继承Spring框架开发的解决方案，目的是简化初始化搭建和开发过程  
 >> - 内嵌很多优秀项目，一站式解决。  
 >> - 只用Spring4.0的注解，减少编写配置的工作。 
@@ -9,8 +9,8 @@ Welcome to the LearnSpringBoot wiki!
 >> - 开箱即用。
 
 >> springboot是springcould的基础，微服务Springcould的流行带动了springboot。  
- 
-> - 2 搭建  
+
+ ### 搭建  
 >> 1 创建maven项目   
 > 
 >> 2 引入依赖  
