@@ -13,9 +13,13 @@ log4j2（apatch开发，性能比log4j更高），logback（log4j作者重新编
 - logback+slf4j  
 ### 使用  
 - 日志级别（*） 
-> ``` {Looger looger = LoogerFactory.getLooger(class)  
+```
+{
+Looger looger = LoogerFactory.getLooger(class)  
 looger.trace("message");追踪  
 looger.debug();调试  
 looger.info();信息    
 looger.warn();警告   
-logger.error();错误}```   
+logger.error();错误
+}
+```   
