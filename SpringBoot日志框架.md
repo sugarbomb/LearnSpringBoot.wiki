@@ -4,7 +4,7 @@
 - log4j的再发展   
 log4j2（apatch开发，性能比log4j更高），logback（log4j作者重新编写，性能更高）
 
-**由于很混乱，建议通过日志门面（jcl或slf4j）实现日志记录**  
+**由于很混乱，建议通过接口（jcl或slf4j）实现日志记录**  
 ### 日志门面 jcl（SUN公司），slf4j（log4j作者编写，性能安全性更好）  
 > 适配器 桥接器  
 
@@ -23,3 +23,8 @@ looger.warn();警告
 logger.error();错误
 }
 ```   
+### 配置日志  
+logging.level.com.feng2020=debug  
+logging.file.name=springbootlog.log  
+logging.file.path=E:\IdeaProjects\demo  
+logging.file.max-size=5MB  
