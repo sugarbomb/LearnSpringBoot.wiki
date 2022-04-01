@@ -18,6 +18,9 @@
 ```
 ## 3.创建POJO
 ## 4.创建mapper接口
+public interface UserMapper {
+    public List findAllUser();
+}
 ## 5.创建映射文件
 ## 6.配置yml 指定映射文件位置
 ## 7.创建启动类，加入注解扫描
