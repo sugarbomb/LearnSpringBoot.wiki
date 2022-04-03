@@ -21,7 +21,39 @@
         </dependency>
 ```
 ## 3.创建POJO
+**属性名与数据库列名对应 否则无法解析 也要添加构构造方法**
+```
+{
+public class sqltest {
+    private int test_id; 
+    private String test_name;
 
+    public int getTest_id() {
+        return test_id;
+    }
+
+    public void setTest_id(int test_id) {
+        this.test_id = test_id;
+    }
+
+    public String getTest_name() {
+        return test_name;
+    }
+
+    public void setTest_name(String test_name) {
+        this.test_name = test_name;
+    }
+}
+}
+```
+```
+{
+CREATE TABLE table (
+test_id int primary key主键 no NULL非空 unique唯一  auto_increment自增
+test_name char
+)engine=InnoDB default charset=utf-8
+}
+```
 ## 4.创建mapper接口
 UserMapper.class
 ```
