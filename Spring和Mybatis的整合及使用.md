@@ -1,5 +1,9 @@
+**MyBatis 是一款优秀的持久层框架，它支持自定义 SQL、存储过程以及高级映射。**   
+**MyBatis 可以通过简单的 XML 或注解来配置和映射原始类型、接口和 Java POJO（Plain Old Java Objects，普通老式 Java 对象）为数据库中的记录。**  
+
 ## 1.准备数据库创建表
-## 2.添加起步依赖
+
+## 2.添加POM依赖
 ```
 <!--mysql-->
         <dependency>
@@ -17,11 +21,50 @@
         </dependency>
 ```
 ## 3.创建POJO
+
 ## 4.创建mapper接口
+UserMapper.class
+```
 public interface UserMapper {
-    public List findAllUser();
+    List findAllUser();
 }
+```
 ## 5.创建映射文件
-## 6.配置yml 指定映射文件位置
+**程序员可以提供一个接口，然后提供对应接口的一个mapper.xml文件。MyBatis会自动将对应接口的一个mapper.xml文件。**  
+**MyBatis会自动将接口和xml文件进行绑定。实际上就是MyBatis会根据接口和对应的xml文件创建接口的实现类。也就是说可以得到接口类型的对象，方便方法的调用。**  
+### 模板 
+```
+{
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace=" ">/*命名空间*/
+    <select id="findAllUser"  resultType="com.example.demo.pojo.sqltest">
+        SELECT * FROM mysqltest;
+    </select>
+</mapper>
+}
+```
+**要点**
+- xml 文件名要和接口名一致 UserMapper.class--UserMapper.xml
+- 配置文件中的命名空间要和接口名一致 namespace="com.example.demo.mapper.UserMapper"--UserMapper.class
+- id和和接口中的方法名一致 id="findAllUser"--public interface UserMapper { List findAllUser(); }
+当需要扫描多个接口时，可以使用package标签，扫描包下的所有接口
+## 6.配置yml 
+```
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/basetest?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8 /*注意更改数据库名*/
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mybatis/mapper/*Mapper.xml /*指定扫描映射文件位置*/
+  type-aliases-package: com.example.demo.pojo
+```
+
 ## 7.创建启动类，加入注解扫描
+
 ## 8.创建service controller 进行测试
