@@ -74,6 +74,7 @@ UserMapper.xml
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace=" ">/*命名空间*/
     <select id="findAllUser"  resultType="com.example.demo.pojo.sqltest">
+/* id="selById" parameterType="int"接收值 resultType="User"*/
         SELECT * FROM mysqltest;
     </select>
 </mapper>
