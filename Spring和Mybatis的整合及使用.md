@@ -62,6 +62,7 @@ public interface UserMapper {
 }
 ```
 ## 5.创建映射文件
+UserMapper.xml
 **程序员可以提供一个接口，然后提供对应接口的一个mapper.xml文件。MyBatis会自动将对应接口的一个mapper.xml文件。**  
 **MyBatis会自动将接口和xml文件进行绑定。实际上就是MyBatis会根据接口和对应的xml文件创建接口的实现类。也就是说可以得到接口类型的对象，方便方法的调用。**  
 ### 模板 
