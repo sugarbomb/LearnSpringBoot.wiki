@@ -1,4 +1,5 @@
-**MyBatis 是一款优秀的持久层框架，它支持自定义 SQL、存储过程以及高级映射。**   
+
+**[Mybatis](https://mybatis.org/mybatis-3/zh/index.html)  是一款优秀的持久层框架，它支持自定义 SQL、存储过程以及高级映射。**   
 **MyBatis 可以通过简单的 XML 或注解来配置和映射原始类型、接口和 Java POJO（Plain Old Java Objects，普通老式 Java 对象）为数据库中的记录。**  
 
 ## 1.准备数据库创建表
@@ -100,5 +101,54 @@ mybatis:
 ```
 
 ## 7.创建启动类，加入注解扫描
-
+### 也可以指定一个包名，MyBatis 会在包名下面搜索需要的 Java Bean，并匹配java类名，简化全限定名  
+扫描包名`  type-aliases-package: com.example.demo.pojo`  
+>  `<select id="findAllUser"  resultType="com.example.demo.pojo.sqltest"> `   
+简化->  
+> `<select id="findAllUser"  resultType="sqltest">`
 ## 8.创建service controller 进行测试
+
+
+## SQL 映射文件几个元素
+### 查询语句 
+```
+<select
+  id="selectPerson"
+  parameterType="int"
+  parameterMap="deprecated"
+  resultType="hashmap"
+  resultMap="personResultMap"
+  flushCache="false"
+  useCache="true"
+  timeout="10"
+  fetchSize="256"
+  statementType="PREPARED"
+  resultSetType="FORWARD_ONLY">
+```
+### 数据变更语句
+```
+<insert
+  id="insertAuthor"
+  parameterType="domain.blog.Author"
+  flushCache="true"
+  statementType="PREPARED"
+  keyProperty=""
+  keyColumn=""
+  useGeneratedKeys=""
+  timeout="20">
+
+<update
+  id="updateAuthor"
+  parameterType="domain.blog.Author"
+  flushCache="true"
+  statementType="PREPARED"
+  timeout="20">
+
+<delete
+  id="deleteAuthor"
+  parameterType="domain.blog.Author"
+  flushCache="true"
+  statementType="PREPARED"
+  timeout="20">
+
+```
